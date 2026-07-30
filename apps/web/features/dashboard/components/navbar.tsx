@@ -1,10 +1,10 @@
 "use client"
 
-import * as React from "react"
-import { usePathname } from "next/navigation"
-import { Menu, Moon, Sun } from "lucide-react"
+import { usePathname, useRouter } from "next/navigation"
+import { Menu, Moon, Sun, LogOut, User, Settings } from "lucide-react"
 import { useTheme } from "next-themes"
 
+import { createClient } from "@/lib/supabase/client"
 import { Button } from "@/components/ui/button"
 import { Avatar, AvatarFallback } from "@/components/ui/avatar"
 import {
@@ -16,6 +16,7 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu"
 import { Separator } from "@/components/ui/separator"
+import { useSession } from "@/providers/SessionProvider"
 
 interface NavbarProps {
   onMenuClick: () => void
@@ -33,12 +34,23 @@ const pageTitles: Record<string, string> = {
 
 function Navbar({ onMenuClick }: NavbarProps) {
   const pathname = usePathname()
+  const router = useRouter()
   const { theme, setTheme } = useTheme()
+  const { user } = useSession()
 
   const pageTitle =
     Object.entries(pageTitles).find(([path]) =>
       pathname.startsWith(path)
     )?.[1] ?? "ReportForge"
+
+  const initials = user?.email?.charAt(0).toUpperCase() ?? "U"
+
+  async function handleSignOut() {
+    const supabase = createClient()
+    await supabase.auth.signOut()
+    router.push("/login")
+    router.refresh()
+  }
 
   return (
     <header className="sticky top-0 z-30 flex h-14 items-center gap-4 border-b border-border bg-background px-4 sm:px-6">
@@ -72,17 +84,36 @@ function Navbar({ onMenuClick }: NavbarProps) {
           <DropdownMenuTrigger asChild>
             <Button variant="ghost" size="icon" className="rounded-full">
               <Avatar className="size-8">
-                <AvatarFallback>U</AvatarFallback>
+                <AvatarFallback>{initials}</AvatarFallback>
               </Avatar>
             </Button>
           </DropdownMenuTrigger>
           <DropdownMenuContent align="end" className="w-56">
-            <DropdownMenuLabel>My Account</DropdownMenuLabel>
+            <DropdownMenuLabel>
+              <div className="flex flex-col gap-1">
+                <p className="text-sm font-medium text-foreground">
+                  {user?.email ?? "Account"}
+                </p>
+                <p className="text-xs font-normal text-muted-foreground">
+                  {user?.email ?? ""}
+                </p>
+              </div>
+            </DropdownMenuLabel>
             <DropdownMenuSeparator />
-            <DropdownMenuItem>Profile</DropdownMenuItem>
-            <DropdownMenuItem>Settings</DropdownMenuItem>
+            <DropdownMenuItem>
+              <User className="mr-2 size-4" />
+              Profile
+            </DropdownMenuItem>
+            <DropdownMenuItem>
+              <Settings className="mr-2 size-4" />
+              Settings
+            </DropdownMenuItem>
             <DropdownMenuSeparator />
-            <DropdownMenuItem className="text-destructive">
+            <DropdownMenuItem
+              className="text-destructive"
+              onClick={handleSignOut}
+            >
+              <LogOut className="mr-2 size-4" />
               Sign out
             </DropdownMenuItem>
           </DropdownMenuContent>
