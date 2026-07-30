@@ -1,4 +1,18 @@
-export default function UsersPage() {
+import { getCurrentUser } from "@/lib/auth/current-user"
+import { getUsers, getInvitations } from "@/features/users/queries"
+import { UsersTable } from "@/features/users/components/users-table"
+import { InviteUserDialog } from "@/features/users/components/invite-user-dialog"
+
+export default async function UsersPage() {
+  const [user, users, invitations] = await Promise.all([
+    getCurrentUser(),
+    getUsers(),
+    getInvitations(),
+  ])
+
+  const canInvite =
+    user?.role === "super_admin" || user?.role === "admin"
+
   return (
     <div className="space-y-6">
       <div className="flex items-center justify-between">
@@ -8,12 +22,15 @@ export default function UsersPage() {
             Manage team members and roles
           </p>
         </div>
+        {canInvite && <InviteUserDialog />}
       </div>
-      <div className="rounded-lg border border-border bg-card p-12 text-center">
-        <p className="text-sm text-muted-foreground">
-          No users yet. Invite team members to collaborate.
-        </p>
-      </div>
+
+      <UsersTable
+        users={users}
+        invitations={invitations}
+        currentUserId={user?.id ?? ""}
+        currentRole={user?.role ?? ""}
+      />
     </div>
   )
 }
