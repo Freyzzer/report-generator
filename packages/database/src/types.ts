@@ -166,6 +166,189 @@ export interface Database {
           updated_at?: string;
         };
       };
+      templates: {
+        Row: {
+          id: string;
+          company_id: string;
+          name: string;
+          description: string | null;
+          config: Json | null;
+          created_at: string;
+          updated_at: string;
+        };
+        Insert: {
+          id?: string;
+          company_id: string;
+          name: string;
+          description?: string | null;
+          config?: Json | null;
+          created_at?: string;
+          updated_at?: string;
+        };
+        Update: {
+          id?: string;
+          company_id?: string;
+          name?: string;
+          description?: string | null;
+          config?: Json | null;
+          created_at?: string;
+          updated_at?: string;
+        };
+      };
+      data_sources: {
+        Row: {
+          id: string;
+          company_id: string;
+          name: string;
+          type: string;
+          config: Json | null;
+          created_at: string;
+          updated_at: string;
+        };
+        Insert: {
+          id?: string;
+          company_id: string;
+          name: string;
+          type: string;
+          config?: Json | null;
+          created_at?: string;
+          updated_at?: string;
+        };
+        Update: {
+          id?: string;
+          company_id?: string;
+          name?: string;
+          type?: string;
+          config?: Json | null;
+          created_at?: string;
+          updated_at?: string;
+        };
+      };
+      metrics: {
+        Row: {
+          id: string;
+          report_id: string;
+          company_id: string;
+          name: string;
+          formula: string | null;
+          field: string | null;
+          aggregation: string | null;
+          created_at: string;
+          updated_at: string;
+        };
+        Insert: {
+          id?: string;
+          report_id: string;
+          company_id: string;
+          name: string;
+          formula?: string | null;
+          field?: string | null;
+          aggregation?: string | null;
+          created_at?: string;
+          updated_at?: string;
+        };
+        Update: {
+          id?: string;
+          report_id?: string;
+          company_id?: string;
+          name?: string;
+          formula?: string | null;
+          field?: string | null;
+          aggregation?: string | null;
+          created_at?: string;
+          updated_at?: string;
+        };
+      };
+      report_filters: {
+        Row: {
+          id: string;
+          report_id: string;
+          company_id: string;
+          field: string;
+          operator: string;
+          value: string;
+          created_at: string;
+        };
+        Insert: {
+          id?: string;
+          report_id: string;
+          company_id: string;
+          field: string;
+          operator: string;
+          value: string;
+          created_at?: string;
+        };
+        Update: {
+          id?: string;
+          report_id?: string;
+          company_id?: string;
+          field?: string;
+          operator?: string;
+          value?: string;
+          created_at?: string;
+        };
+      };
+      report_recipients: {
+        Row: {
+          id: string;
+          report_id: string;
+          company_id: string;
+          email: string;
+          created_at: string;
+        };
+        Insert: {
+          id?: string;
+          report_id: string;
+          company_id: string;
+          email: string;
+          created_at?: string;
+        };
+        Update: {
+          id?: string;
+          report_id?: string;
+          company_id?: string;
+          email?: string;
+          created_at?: string;
+        };
+      };
+      schedules: {
+        Row: {
+          id: string;
+          report_id: string;
+          company_id: string;
+          frequency: string;
+          cron_expression: string | null;
+          enabled: boolean;
+          last_run_at: string | null;
+          next_run_at: string | null;
+          created_at: string;
+          updated_at: string;
+        };
+        Insert: {
+          id?: string;
+          report_id: string;
+          company_id: string;
+          frequency: string;
+          cron_expression?: string | null;
+          enabled?: boolean;
+          last_run_at?: string | null;
+          next_run_at?: string | null;
+          created_at?: string;
+          updated_at?: string;
+        };
+        Update: {
+          id?: string;
+          report_id?: string;
+          company_id?: string;
+          frequency?: string;
+          cron_expression?: string | null;
+          enabled?: boolean;
+          last_run_at?: string | null;
+          next_run_at?: string | null;
+          created_at?: string;
+          updated_at?: string;
+        };
+      };
       generated_files: {
         Row: {
           id: string;
