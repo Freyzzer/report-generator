@@ -128,6 +128,44 @@ export interface Database {
           created_at?: string;
         };
       };
+      company_invitations: {
+        Row: {
+          id: string;
+          company_id: string;
+          email: string;
+          role: string;
+          token: string;
+          status: string;
+          invited_by: string;
+          expires_at: string;
+          created_at: string;
+          updated_at: string;
+        };
+        Insert: {
+          id?: string;
+          company_id: string;
+          email: string;
+          role: string;
+          token?: string;
+          status?: string;
+          invited_by: string;
+          expires_at?: string;
+          created_at?: string;
+          updated_at?: string;
+        };
+        Update: {
+          id?: string;
+          company_id?: string;
+          email?: string;
+          role?: string;
+          token?: string;
+          status?: string;
+          invited_by?: string;
+          expires_at?: string;
+          created_at?: string;
+          updated_at?: string;
+        };
+      };
       generated_files: {
         Row: {
           id: string;
